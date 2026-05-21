@@ -1,0 +1,220 @@
+TextWindow.ForegroundColor = "DarkBlue"
+TextWindow.WriteLine("Oscar De León")
+TextWindow.WriteLine("4to BACO A")
+
+' ventana
+GraphicsWindow.BackgroundColor = "Grey"
+
+GraphicsWindow.Height = 520
+GraphicsWindow.Width = 340
+
+GraphicsWindow.PenColor = "Black"
+GraphicsWindow.DrawRectangle(15, 15, 300, 480)
+GraphicsWindow.DrawRectangle(25, 40, 280, 70)
+GraphicsWindow.DrawRectangle(25, 130, 280, 350)
+GraphicsWindow.CanResize = "False"
+GraphicsWindow.DrawBoundText(30, 15, 200, "Cientifica")
+
+' Pantalla
+pantalla = Controls.AddTextBox(35, 55)
+Controls.SetSize(pantalla, 260, 40)
+
+' variables
+numero1 = 0
+numero2 = 0
+operador = ""
+nuevoNumero = "False"
+
+' botones
+
+segundo = Controls.AddButton("2nd", 35, 150)
+Controls.SetSize(segundo,45,35)
+
+pi = Controls.AddButton("π", 90, 150)
+Controls.SetSize(pi,45,35)
+
+euler = Controls.AddButton("e", 145, 150)
+Controls.SetSize(euler,45,35)
+
+limpiar = Controls.AddButton("C", 200, 150)
+Controls.SetSize(limpiar,45,35)
+
+borrar = Controls.AddButton("⌫", 255, 150)
+Controls.SetSize(borrar,45,35)
+
+cuadrado = Controls.AddButton("x²", 35, 195)
+Controls.SetSize(cuadrado,45,35)
+
+inverso = Controls.AddButton("1/x", 90, 195)
+Controls.SetSize(inverso,45,35)
+
+absoluto = Controls.AddButton("|x|", 145, 195)
+Controls.SetSize(absoluto,45,35)
+
+exp = Controls.AddButton("exp", 200, 195)
+Controls.SetSize(exp,45,35)
+
+modulo = Controls.AddButton("mod", 255, 195)
+Controls.SetSize(modulo,45,35)
+
+raiz = Controls.AddButton("√x", 35, 240)
+Controls.SetSize(raiz,45,35)
+
+paren1 = Controls.AddButton("(", 90, 240)
+Controls.SetSize(paren1,45,35)
+
+paren2 = Controls.AddButton(")", 145, 240)
+Controls.SetSize(paren2,45,35)
+
+factorial = Controls.AddButton("n!", 200, 240)
+Controls.SetSize(factorial,45,35)
+
+division = Controls.AddButton("÷", 255, 240)
+Controls.SetSize(division,45,35)
+
+potencia = Controls.AddButton("xʸ", 35, 285)
+Controls.SetSize(potencia,45,35)
+
+siete = Controls.AddButton("7", 90, 285)
+Controls.SetSize(siete,45,35)
+
+ocho = Controls.AddButton("8", 145, 285)
+Controls.SetSize(ocho,45,35)
+
+nueve = Controls.AddButton("9", 200, 285)
+Controls.SetSize(nueve,45,35)
+
+multiplicacion = Controls.AddButton("×", 255, 285)
+Controls.SetSize(multiplicacion,45,35)
+
+diez = Controls.AddButton("10ˣ", 35, 330)
+Controls.SetSize(diez,45,35)
+
+cuatro = Controls.AddButton("4", 90, 330)
+Controls.SetSize(cuatro,45,35)
+
+cinco = Controls.AddButton("5", 145, 330)
+Controls.SetSize(cinco,45,35)
+
+seis = Controls.AddButton("6", 200, 330)
+Controls.SetSize(seis,45,35)
+
+resta = Controls.AddButton("-", 255, 330)
+Controls.SetSize(resta,45,35)
+
+log = Controls.AddButton("log", 35, 375)
+Controls.SetSize(log,45,35)
+
+uno = Controls.AddButton("1", 90, 375)
+Controls.SetSize(uno,45,35)
+
+dos = Controls.AddButton("2", 145, 375)
+Controls.SetSize(dos,45,35)
+
+tres = Controls.AddButton("3", 200, 375)
+Controls.SetSize(tres,45,35)
+
+suma = Controls.AddButton("+", 255, 375)
+Controls.SetSize(suma,45,35)
+
+ln = Controls.AddButton("ln", 35, 420)
+Controls.SetSize(ln,45,35)
+
+signo = Controls.AddButton("±", 90, 420)
+Controls.SetSize(signo,45,35)
+
+cero = Controls.AddButton("0", 145, 420)
+Controls.SetSize(cero,45,35)
+
+punto = Controls.AddButton(".", 200, 420)
+Controls.SetSize(punto,45,35)
+
+igual = Controls.AddButton("=", 255, 420)
+Controls.SetSize(igual,45,35)
+
+Controls.ButtonClicked = Botones
+
+Sub Botones
+
+  boton = Controls.LastClickedButton
+  texto = Controls.GetButtonCaption(boton)
+
+  ' numeros
+
+  If texto = "0" Or texto = "1" Or texto = "2" Or texto = "3" Or texto = "4" Or texto = "5" Or texto = "6" Or texto = "7" Or texto = "8" Or texto = "9" Then
+
+    If nuevoNumero = "True" Then
+      Controls.SetTextBoxText(pantalla,"")
+      nuevoNumero = "False"
+    EndIf
+
+    Controls.SetTextBoxText(pantalla, Controls.GetTextBoxText(pantalla) + texto)
+
+  EndIf
+
+  ' punto
+
+  If texto = "." Then
+    Controls.SetTextBoxText(pantalla, Controls.GetTextBoxText(pantalla) + ".")
+  EndIf
+
+  ' limpiar
+
+  If texto = "C" Then
+    Controls.SetTextBoxText(pantalla,"")
+    numero1 = 0
+    numero2 = 0
+    operador = ""
+  EndIf
+
+  ' borrar
+
+  If texto = "⌫" Then
+
+    actual = Controls.GetTextBoxText(pantalla)
+    largo = Text.GetLength(actual)
+
+    If largo > 0 Then
+      nuevo = Text.GetSubText(actual,1,largo-1)
+      Controls.SetTextBoxText(pantalla,nuevo)
+    EndIf
+
+  EndIf
+
+  ' operadores
+
+  If texto = "+" Or texto = "-" Or texto = "×" Or texto = "÷" Then
+
+    numero1 = Controls.GetTextBoxText(pantalla)
+    operador = texto
+    nuevoNumero = "True"
+
+  EndIf
+
+  ' igual
+
+  If texto = "=" Then
+
+    numero2 = Controls.GetTextBoxText(pantalla)
+
+    If operador = "+" Then
+      resultado = numero1 + numero2
+    EndIf
+
+    If operador = "-" Then
+      resultado = numero1 - numero2
+    EndIf
+
+    If operador = "×" Then
+      resultado = numero1 * numero2
+    EndIf
+
+    If operador = "÷" Then
+      resultado = numero1 / numero2
+    EndIf
+
+    Controls.SetTextBoxText(pantalla, resultado)
+
+  EndIf
+
+EndSub
